@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kapatu Secondary School Portal</title>
+<style>
+:root{--navy:#123b60;--blue:#1769aa;--pale:#eef5fb;--line:#d9e2ec;--ink:#172536;--bg:#f3f6fa}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px Arial,sans-serif}
+header{background:var(--navy);color:#fff;padding:20px 14px;text-align:center}header h1{font-size:21px;margin:0 0 6px}header p{margin:0;color:#dceafa}
+main{max-width:1050px;margin:18px auto;padding:0 12px}.panel{background:white;border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:15px;box-shadow:0 2px 8px #1020300b}
+h2{font-size:18px;margin:0 0 14px;color:var(--navy)}h3{font-size:16px;color:var(--navy)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}
+label{display:block;font-weight:600;font-size:13px;margin-bottom:5px}
+input,select{width:100%;padding:10px;border:1px solid #b9c7d6;border-radius:7px;font-size:15px;background:white}
+button{border:0;border-radius:7px;padding:11px 15px;background:var(--blue);color:white;font-weight:700;font-size:14px;cursor:pointer;margin:5px 5px 0 0}
+button.secondary{background:#e8eef5;color:#173b5d}button.danger{background:#a83232}
+.small{font-size:12px;color:#607080}.notice{background:#fff5d9;border:1px solid #ead18b;padding:11px;border-radius:8px;color:#644b0b;font-size:13px;line-height:1.45}
+.subjects{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:7px;margin-top:9px}
+.subjects label{font-weight:400;background:#f7f9fc;padding:8px;border-radius:6px;border:1px solid var(--line)}
+.subjects input{width:auto;margin-right:7px}
+.table-wrap{overflow-x:auto}table{width:100%;border-collapse:collapse;margin-top:12px;font-size:13px;min-width:580px}
+th,td{padding:9px 7px;border:1px solid var(--line);text-align:center}th{background:var(--pale);color:var(--navy)}td input{min-width:65px;padding:7px}
+.stat{background:var(--pale);border-radius:9px;padding:13px}.stat b{font-size:22px;color:var(--navy);display:block;margin-top:5px}
+.hidden{display:none!important}.topline{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+#report{display:none}.report-head{text-align:center;border-bottom:2px solid var(--navy);padding-bottom:12px}
+@media print{body{background:#fff}header,.no-print,#loginPanel,#dashboard,#registerPanel,#marksPanel,#recordsPanel{display:none!important}main{margin:0;padding:0}.panel{border:0;box-shadow:none;padding:0}#report{display:block!important}}
+</style></head>
+<body>
+<header><h1>KAPATU SECONDARY SCHOOL</h1><p>STUDENT RESULTS MANAGEMENT PORTAL</p><p>Forms 1–4 • CBC • Term Assessments</p></header>
+<main>
+<section class="panel" id="loginPanel">
+<h2>Portal Login</h2>
+<div class="grid">
+<div><label for="role">Account type</label><select id="role"><option value="admin">Administrator</option><option value="teacher">Teacher</option><option value="student">Student</option></select></div>
+<div><label for="username">Username / Student number</label><input id="username" autocomplete="username" placeholder="Enter username"></div>
+<div><label for="password">Password</label><input id="password" type="password" autocomplete="current-password" placeholder="Enter password"></div>
+</div>
+<button onclick="login()">Log in</button>
+<p class="small">Demonstration sign-ins: Admin: admin / kapatu123 • Teacher: teacher / teacher123 • Student: KSS001 / student123</p>
+<div class="notice"><b>Important:</b> This is an HTML demonstration only. Login details and records are stored in this browser and are not secure. Do not publish real student information or use these demo passwords online. A secure shared portal requires a server and database.</div>
+</section>
+
+<section id="dashboard" class="hidden">
+<div class="panel topline"><div><h2 id="welcome" style="margin-bottom:4px">Dashboard</h2><span class="small" id="roleLabel"></span></div><button class="secondary" onclick="logout()">Log out</button></div>
+<div id="adminTeacherStats" class="grid panel">
+<div class="stat">Student records<b id="studentCount">0</b></div><div class="stat">Assessment records<b id="assessmentCount">0</b></div><div class="stat">Classes<b>Form 1–4</b></div>
+</div>
+<div id="staffActions" class="grid">
+<div class="panel"><h2>Student registration</h2><p class="small">Add a learner and choose the subjects they study.</p><button onclick="showPanel('registerPanel')">Register student</button></div>
+<div class="panel"><h2>Enter marks</h2><p class="small">Record midterm and end-of-term assessment marks.</p><button onclick="showPanel('marksPanel')">Enter marks</button></div>
+<div class="panel"><h2>Student records</h2><p class="small">Search learners and view or print reports.</p><button onclick="showPanel('recordsPanel')">Open records</button></div>
+</div>
+<div id="studentArea" class="panel hidden"><h2>My results</h2><div id="myReport"></div></div>
+</section>
+
+<section class="panel hidden" id="registerPanel">
+<h2>Register student</h2><div class="grid">
+<div><label>Student number</label><input id="regNo" placeholder="e.g. KSS001"></div>
+<div><label>Full name</label><input id="regName" placeholder="Full name"></div>
+<div><label>Gender</label><select id="regGender"><option value="">Select</option><option>Female</option><option>Male</option></select></div>
+<div><label>Form</label><select id="regForm"><option>Form 1</option><option>Form 2</option><option>Form 3</option><option>Form 4</option></select></div>
+<div><label>Term</label><select id="regTerm"><option>Term 1</option><option>Term 2</option><option>Term 3</option></select></div>
+<div><label>Student portal password (demo only)</label><input id="regPass" placeholder="Set learner password"></div>
+</div><h3>Subjects studied</h3><p class="small">Choose only the subjects this learner takes.</p><div class="subjects" id="subjectChoices"></div>
+<button onclick="registerStudent()">Save student</button><button class="secondary" onclick="hidePanels()">Close</button>
+</section>
+
+<section class="panel hidden" id="marksPanel">
+<h2>Enter assessment marks</h2><div class="grid">
+<div><label>Student</label><select id="markStudent"></select></div>
+<div><label>Term</label><select id="markTerm"><option>Term 1</option><option>Term 2</option><option>Term 3</option></select></div>
+</div><p class="small">Enter marks out of 100. Average = (Midterm + End of term) ÷ 2.</p>
+<div class="table-wrap"><table><thead><tr><th>Subject</th><th>Midterm</th><th>End of term</th><th>Average</th><th>Grade</th><th>Standard</th></tr></thead><tbody id="markRows"></tbody></table></div>
+<button onclick="saveMarks()">Save marks</button><button class="secondary" onclick="hidePanels()">Close</button>
+</section>
+
+<section class="panel hidden" id="recordsPanel">
+<h2>Student records</h2><div class="grid">
+<div><label>Search name / student number</label><input id="search" oninput="renderRecords()" placeholder="Search..."></div>
+<div><label>Form</label><select id="formFilter" onchange="renderRecords()"><option value="">All forms</option><option>Form 1</option><option>Form 2</option><option>Form 3</option><option>Form 4</option></select></div>
+</div><div class="table-wrap"><table><thead><tr><th>Student No.</th><th>Name</th><th>Form</th><th>Term</th><th>Average</th><th>Action</th></tr></thead><tbody id="recordRows"></tbody></table></div>
+<button class="secondary" onclick="hidePanels()">Close</button>
+</section>
+
+<section class="panel" id="report">
+<div class="report-head"><h2>KAPATU SECONDARY SCHOOL</h2><b>STUDENT PERFORMANCE REPORT</b></div>
+<div id="reportInfo"></div><div class="table-wrap"><table><thead><tr><th>Subject</th><th>Midterm</th><th>End of term</th><th>Average</th><th>Grade</th><th>Standard</th></tr></thead><tbody id="reportRows"></tbody></table></div>
+<p id="reportOverall"></p><p style="margin-top:35px">Class Teacher: ____________________ &nbsp; Head Teacher: ____________________</p>
+<div class="no-print"><button onclick="window.print()">Print / Save as PDF</button><button class="secondary" onclick="document.getElementById('report').style.display='none'">Close report</button></div>
+</section>
+</main>
+<script>
+const subjects=["English Language","Mathematics","Civic Education","ICT","Biology","Chemistry","Physics","Computer Science","Design and Technology","Agricultural Science","Geography","History","Religious Education","Commerce","Principles of Accounts","Zambian Languages","French","Literature in English","Art and Design","Music Arts","Physical Education and Sport","Fashion and Fabrics","Food and Nutrition","Hospitality Management","Travel and Tourism","Braille"];
+const KEY="kapatu_demo_portal_v2";let db=JSON.parse(localStorage.getItem(KEY)||'{"students":[],"results":[]}');let current=null;
+const $=id=>document.getElementById(id);
+function persist(){localStorage.setItem(KEY,JSON.stringify(db))}
+function esc(v){return String(v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function grade(m){if(m>=75)return["1","Upper Distinction"];if(m>=70)return["2","Lower Distinction"];if(m>=65)return["3","Upper Merit"];if(m>=60)return["4","Lower Merit"];if(m>=55)return["5","Upper Credit"];if(m>=50)return["6","Lower Credit"];if(m>=45)return["7","Upper Satisfactory"];if(m>=40)return["8","Lower Satisfactory"];return["9","Unsatisfactory / Fail"]}
+function init(){ $("subjectChoices").innerHTML=subjects.map((s,i)=>`<label><input type="checkbox" id="s${i}" value="${s}">${s}</label>`).join("");refreshStats()}
+function login(){
+ const role=$("role").value,u=$("username").value.trim(),p=$("password").value;
+ let ok=(role==="admin"&&u==="admin"&&p==="kapatu123")||(role==="teacher"&&u==="teacher"&&p==="teacher123")||(role==="student"&&db.students.some(s=>s.no.toLowerCase()===u.toLowerCase()&&s.password===p));
+ if(!ok){alert("Login details not recognised. Check account type, username and password.");return}
+ current={role,user:u};$("loginPanel").classList.add("hidden");$("dashboard").classList.remove("hidden");
+ $("welcome").textContent=role==="admin"?"Administrator dashboard":role==="teacher"?"Teacher dashboard":"Student dashboard";
+ $("roleLabel").textContent=role.toUpperCase()+" ACCOUNT";
+ $("staffActions").classList.toggle("hidden",role==="student");$("adminTeacherStats").classList.toggle("hidden",role==="student");$("studentArea").classList.toggle("hidden",role!=="student");
+ if(role==="student")showMyResults();refreshStats();
+}
+function logout(){current=null;$("dashboard").classList.add("hidden");$("loginPanel").classList.remove("hidden");$("username").value="";$("password").value=""}
+function showPanel(id){hidePanels();$(id).classList.remove("hidden");if(id==="marksPanel")loadMarkStudents();if(id==="recordsPanel")renderRecords();$(id).scrollIntoView({behavior:"smooth"})}
+function hidePanels(){["registerPanel","marksPanel","recordsPanel"].forEach(id=>$(id).classList.add("hidden"))}
+function registerStudent(){
+ let no=$("regNo").value.trim(),name=$("regName").value.trim(),gender=$("regGender").value,form=$("regForm").value,term=$("regTerm").value,password=$("regPass").value;
+ let chosen=subjects.filter((s,i)=>$("s"+i).checked);
+ if(!no||!name||!gender||!password||!chosen.length){alert("Complete student details, set a demo password and select at least one subject.");return}
+ if(db.students.some(s=>s.no.toLowerCase()===no.toLowerCase())){alert("That student number already exists.");return}
+ db.students.push({no,name,gender,form,term,password,subjects:chosen});persist();refreshStats();alert("Student registered. Give the student their student number and password privately.");$("regNo").value=$("regName").value=$("regPass").value="";subjects.forEach((s,i)=>$("s"+i).checked=false);
+}
+function loadMarkStudents(){
+ $("markStudent").innerHTML=db.students.map(s=>`<option value="${esc(s.no)}">${esc(s.no)} — ${esc(s.name)} (${s.form})</option>`).join("");
+ drawMarkRows();
+}
+function drawMarkRows(){
+ let s=db.students.find(x=>x.no===$("markStudent").value);if(!s){$("markRows").innerHTML="<tr><td colspan='6'>Register a student first.</td></tr>";return}
+ $("markTerm").value=s.term;
+ let result=db.results.find(r=>r.no===s.no&&r.term===$("markTerm").value);
+ $("markRows").innerHTML=s.subjects.map((sub,i)=>{let old=result?.subjects.find(x=>x.subject===sub);return `<tr><td>${esc(sub)}</td><td><input type="number" min="0" max="100" id="m${i}" value="${old?.mid??""}"></td><td><input type="number" min="0" max="100" id="e${i}" value="${old?.end??""}"></td><td id="av${i}">—</td><td id="gr${i}">—</td><td id="st${i}">—</td></tr>`}).join("");
+ s.subjects.forEach((_,i)=>{["m","e"].forEach(prefix=>$(prefix+i).addEventListener("input",()=>preview(i))) ;preview(i)});
+}
+function preview(i){let a=$("m"+i).value,b=$("e"+i).value;if(a===""||b===""){ $("av"+i).textContent=$("gr"+i).textContent=$("st"+i).textContent="—";return}let n=Number(a),v=Number(b);if(n<0||n>100||v<0||v>100){$("av"+i).textContent="Invalid";return}let avg=(n+v)/2,g=grade(avg);$("av"+i).textContent=avg.toFixed(1);$("gr"+i).textContent=g[0];$("st"+i).textContent=g[1]}
+$("markStudent").addEventListener("change",drawMarkRows);$("markTerm").addEventListener("change",drawMarkRows);
+function saveMarks(){
+ let s=db.students.find(x=>x.no===$("markStudent").value);if(!s){alert("Register a student first.");return}
+ let list=[];for(let i=0;i<s.subjects.length;i++){let a=$("m"+i).value,b=$("e"+i).value;if(a===""||b===""||Number(a)<0||Number(a)>100||Number(b)<0||Number(b)>100){alert("Enter valid marks from 0 to 100 for every subject.");return}let mid=Number(a),end=Number(b),avg=(mid+end)/2,g=grade(avg);list.push({subject:s.subjects[i],mid,end,average:avg,grade:g[0],standard:g[1]})}
+ let term=$("markTerm").value;let old=db.results.findIndex(r=>r.no===s.no&&r.term===term);let item={no:s.no,name:s.name,form:s.form,term,subjects:list};if(old>=0)db.results[old]=item;else db.results.push(item);persist();refreshStats();alert("Marks saved in this browser.");}
+function refreshStats(){$("studentCount").textContent=db.students.length;$("assessmentCount").textContent=db.results.length}
+function average(r){return r.subjects.reduce((a,s)=>a+s.average,0)/r.subjects.length}
+function renderRecords(){let q=$("search").value.toLowerCase(),f=$("formFilter").value;let arr=db.results.filter(r=>(r.name.toLowerCase().includes(q)||r.no.toLowerCase().includes(q))&&(!f||r.form===f));$("recordRows").innerHTML=arr.map((r,i)=>`<tr><td>${esc(r.no)}</td><td>${esc(r.name)}</td><td>${r.form}</td><td>${r.term}</td><td>${average(r).toFixed(1)}%</td><td><button onclick="viewReport('${encodeURIComponent(r.no)}','${r.term}')">View report</button></td></tr>`).join("")||'<tr><td colspan="6">No results found.</td></tr>'}
+function viewReport(encoded,term){let no=decodeURIComponent(encoded),r=db.results.find(x=>x.no===no&&x.term===term);if(!r)return;showReport(r)}
+function showReport(r){$("reportInfo").innerHTML=`<p><b>Student:</b> ${esc(r.name)} &nbsp; <b>Student No.:</b> ${esc(r.no)}</p><p><b>Class:</b> ${r.form} &nbsp; <b>Term:</b> ${r.term}</p>`;$("reportRows").innerHTML=r.subjects.map(s=>`<tr><td>${esc(s.subject)}</td><td>${s.mid}</td><td>${s.end}</td><td>${s.average.toFixed(1)}%</td><td>${s.grade}</td><td>${s.standard}</td></tr>`).join("");$("reportOverall").innerHTML=`<b>Overall average:</b> ${average(r).toFixed(1)}% &nbsp; | &nbsp; <b>Subjects:</b> ${r.subjects.length}`;$("report").style.display="block";$("report").scrollIntoView({behavior:"smooth"})}
+function showMyResults(){let s=db.students.find(x=>x.no.toLowerCase()===current.user.toLowerCase());let rs=db.results.filter(r=>r.no===s.no);$("myReport").innerHTML=rs.length?rs.map(r=>`<div class="panel"><h3>${r.form} — ${r.term}</h3><p>Overall average: <b>${average(r).toFixed(1)}%</b></p><button onclick="showReportByStudent('${encodeURIComponent(r.no)}','${r.term}')">View / Print report</button></div>`).join(""):"No results have been published yet."}
+function showReportByStudent(no,term){let r=db.results.find(x=>x.no===decodeURIComponent(no)&&x.term===term);if(r)showReport(r)}
+init();
+</script></body></html>
